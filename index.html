@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+
+<!-- SEO Meta Tags -->
+<title>Children's Discovery House | Montessori Preschool in Ampang, KL</title>
+<meta name="description" content="Warm Montessori preschool landing page for Children's Discovery House in Ampang, Kuala Lumpur, featuring bilingual learning, creative arts, music, gymnastics, facilities, and enrolment inquiry form." />
+<meta property="og:title" content="Children's Discovery House | Montessori Preschool in Ampang, KL" />
+<meta property="og:description" content="Warm Montessori preschool landing page for Children's Discovery House in Ampang, Kuala Lumpur, featuring bilingual learning, creative arts, music, gymnastics, facilities, and enrolment inquiry form." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Children's Discovery House | Montessori Preschool in Ampang, KL" />
+<meta name="twitter:description" content="Warm Montessori preschool landing page for Children's Discovery House in Ampang, Kuala Lumpur, featuring bilingual learning, creative arts, music, gymnastics, facilities, and enrolment inquiry form." />
+<!-- End SEO Meta Tags -->
+
+<script data-field-replace>
+(function(){
+  var params=new URLSearchParams(window.location.search);
+  var fields={};
+  var paramMap={
+    'first_name':'firstName','last_name':'lastName','full_name':'fullName',
+    'email':'email','phone':'phone','company':'company',
+    'city':'city','state':'state','country':'country'
+  };
+  var skipTags={'SCRIPT':1,'STYLE':1,'NOSCRIPT':1,'TEXTAREA':1,'CODE':1,'PRE':1};
+  var hasUrlFields=false;
+  for(var p in paramMap){
+    var v=params.get(p);
+    if(v){fields[paramMap[p]]=v;hasUrlFields=true;}
+  }
+  var contactId=params.get('contact_id');
+  function esc(s){
+    if(!s)return s;
+    var d=document.createElement('div');
+    d.appendChild(document.createTextNode(s));
+    return d.innerHTML;
+  }
+  function doReplace(data){
+    var r={};
+    r['{{full_name}}']=esc(((data.firstName||'')+' '+(data.lastName||'')).trim()||((data.fullName||data.name)||''));
+    r['{{first_name}}']=esc(data.firstName||(data.name?data.name.split(' ')[0]:'')||'');
+    r['{{last_name}}']=esc(data.lastName||(data.name&&data.name.indexOf(' ')>-1?data.name.substring(data.name.indexOf(' ')+1):'')||'');
+    r['{{email}}']=esc(data.email||'');
+    r['{{phone}}']=esc(data.phone||'');
+    r['{{company}}']=esc(data.company||'');
+    r['{{city}}']=esc(data.city||'');
+    r['{{state}}']=esc(data.state||'');
+    r['{{country}}']=esc(data.country||'');
+    r['{{date}}']=new Date().toLocaleDateString();
+    r['{{time}}']=new Date().toLocaleTimeString();
+    r['{{location}}']=[data.city,data.state,data.country].filter(Boolean).join(', ');
+    r['{{tracking_id}}']=esc(data.trackingId||'');
+    r['{{lastClickedProduct}}']=esc(data.lastClickedProduct||'');
+    r['{{lastProductClickDate}}']=esc(data.lastProductClickDate||'');
+    r['{{lastClickedProductPrice}}']=esc(data.lastClickedProductPrice||'');
+    r['{{lastClickedProductURL}}']=esc(data.lastClickedProductURL||'');
+    r['{{productsClickedCount}}']=esc(data.productsClickedCount||'0');
+    r['{{ip_address}}']=esc(data.ipAddress||'');
+    r['{{ip}}']=esc(data.ipAddress||'');
+    if(data.customFields){
+      for(var k in data.customFields){
+        r['{{'+k+'}}']=esc(String(data.customFields[k]||''));
+      }
+    }
+    params.forEach(function(v,k){
+      if(!paramMap[k]&&k!=='contact_id'&&k!=='page_id'&&k.indexOf('utm_')!==0){
+        r['{{'+k+'}}']=esc(v);
+      }
+    });
+    var hasValues=false;
+    for(var key in r){if(r[key]){hasValues=true;break;}}
+    if(!hasValues)return;
+    var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+      acceptNode:function(n){
+        var p=n.parentNode;
+        if(p&&skipTags[p.nodeName])return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var node;
+    while(node=walker.nextNode()){
+      var txt=node.nodeValue;
+      if(txt&&txt.indexOf('{{')>-1){
+        var changed=txt;
+        for(var ph in r){
+          if(r[ph]&&changed.indexOf(ph)>-1){
+            changed=changed.split(ph).join(r[ph]);
+          }
+        }
+        if(changed!==txt)node.nodeValue=changed;
+      }
+    }
+    var attrs=['value','placeholder','content','alt','title'];
+    attrs.forEach(function(attr){
+      var els=document.querySelectorAll('['+attr+'*="{{"]');
+      for(var i=0;i<els.length;i++){
+        var tag=els[i].tagName;
+        if(skipTags[tag])continue;
+        var val=els[i].getAttribute(attr);
+        if(val){
+          var nv=val;
+          for(var ph in r){
+            if(r[ph]&&nv.indexOf(ph)>-1){
+              nv=nv.split(ph).join(r[ph]);
+            }
+          }
+          if(nv!==val)els[i].setAttribute(attr,nv);
+        }
+      }
+    });
+  }
+  function run(){
+    if(contactId){
+      var xhr=new XMLHttpRequest();
+      xhr.open('GET','https://paymegpt.com/api/landing/context/'+encodeURIComponent(contactId)+'?page_id=2724');
+      xhr.onload=function(){
+        if(xhr.status===200){
+          try{
+            var resp=JSON.parse(xhr.responseText);
+            if(resp.success&&resp.contact){
+              var merged=resp.contact;
+              for(var k in fields){merged[k]=fields[k];}
+              doReplace(merged);
+              return;
+            }
+          }catch(e){}
+        }
+        if(hasUrlFields)doReplace(fields);
+      };
+      xhr.onerror=function(){if(hasUrlFields)doReplace(fields);};
+      xhr.send();
+    }else if(hasUrlFields){
+      doReplace(fields);
+    }
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',run);}
+  else{run();}
+})();
+</script>
+<script data-payment>
+(function(){
+  var slug='ShsUHR';
+  var apiBase='https://paymegpt.com';
+  function findEmail(){
+    var ids=['email','emailAddress','buyer-email','buyerEmail','user-email','userEmail','checkout-email','customer-email','contact-email'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.includes('@'))return el.value.trim();}
+    var inputs=document.querySelectorAll('input[type="email"],input[name*="email"],input[placeholder*="email"],input[placeholder*="Email"]');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.includes('@'))return inputs[j].value.trim();}
+    return '';
+  }
+  function findName(){
+    var ids=['name','fullName','full-name','buyer-name','buyerName','customer-name','userName','user-name'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value)return el.value.trim();}
+    var inputs=document.querySelectorAll('input[name*="name"]:not([name*="email"]):not([type="email"]),input[placeholder*="name"]:not([placeholder*="email"]):not([type="email"]),input[placeholder*="Name"]:not([type="email"])');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value)return inputs[j].value.trim();}
+    return '';
+  }
+  var __realProcessPayment=function(a,b,c,d,e){
+    var amountCents,email,productName,productDescription,customerName,quantity;
+    if(a&&typeof a==='object'){
+      amountCents=a.amountCents;email=a.email;productName=a.productName;
+      productDescription=a.productDescription||'';customerName=a.name||'';quantity=a.quantity||1;
+    }else{
+      amountCents=typeof a==='number'?a:0;productName=typeof b==='string'?b:'';
+      productDescription=typeof c==='string'?c:'';email='';customerName='';quantity=1;
+    }
+    if(!email)email=findEmail();
+    if(!customerName)customerName=findName();
+    if(!productName){alert('Product name is required.');return Promise.reject('no_product_name');}
+    if(!amountCents||amountCents<100){alert('Amount must be at least $1.00');return Promise.reject('invalid_amount');}
+    if(!email){alert('Please enter your email address.');return Promise.reject('no_email');}
+    var successBase=window.location.href.split('?')[0];
+    return fetch(apiBase+'/api/landing-pages/public/'+slug+'/payment/checkout',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email:email,name:customerName,amountCents:amountCents,productName:productName,productDescription:productDescription,quantity:quantity,successUrl:successBase+'?payment=success&product='+encodeURIComponent(productName)+'&session_id={CHECKOUT_SESSION_ID}',cancelUrl:successBase+'?payment=cancelled'})
+    }).then(function(r){return r.json();}).then(function(d){
+      if(d.checkoutUrl){window.location.href=d.checkoutUrl;}
+      else{alert(d.error||'Failed to process payment');throw new Error(d.error);}
+    });
+  };
+  Object.defineProperty(window,'__processPayment',{value:__realProcessPayment,writable:false,configurable:false});
+  document.addEventListener('DOMContentLoaded',function(){
+    var urlParams=new URLSearchParams(window.location.search);
+    if(urlParams.get('payment')==='success'){
+      var pName=urlParams.get('product')||'your item';
+      var overlay=document.createElement('div');overlay.id='payment-success-overlay';
+      overlay.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:999999;font-family:system-ui,-apple-system,sans-serif;';
+      overlay.innerHTML='<div style="background:white;border-radius:16px;padding:40px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);"><div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><h2 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">Payment Successful!</h2><p style="margin:0 0 24px;color:#6b7280;font-size:16px;">Thank you for purchasing '+pName.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'.</p><button onclick="document.getElementById(\'payment-success-overlay\').remove();window.history.replaceState({},\'\',window.location.pathname);" style="padding:12px 32px;font-size:16px;font-weight:600;background:#16a34a;color:white;border:none;border-radius:8px;cursor:pointer;">Continue</button></div>';
+      document.body.appendChild(overlay);
+    }
+  });
+})();
+</script>  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#fbfcfa] text-slate-800">
+  <!-- ============================================================================ -->
+  <!-- HEADER SECTION: Top navigation with brand, contact info, and schedule CTA   -->
+  <!-- Mobile Padding: Ensures content never touches viewport edges               -->
+  <!-- ============================================================================ -->
+  <header class="sticky top-0 z-50 border-b border-emerald-100/80 bg-white/90 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 md:px-8 lg:px-12">
+      <a href="#top" class="flex items-center gap-3" aria-label="Children's Discovery House home">
+        <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-500 text-white shadow-sm">
+          <span class="text-lg font-bold">CDH</span>
+        </div>
+        <div>
+          <p class="text-sm font-semibold tracking-wide text-emerald-700">Children's Discovery House</p>
+          <p class="text-xs text-slate-500">Montessori Preschool • Ampang, KL</p>
+        </div>
+      </a>
+      <nav class="hidden items-center gap-6 md:flex" aria-label="Primary">
+        <a href="#programmes" class="text-sm font-medium text-slate-700 hover:text-emerald-700">Programmes</a>
+        <a href="#facilities" class="text-sm font-medium text-slate-700 hover:text-emerald-700">Facilities</a>
+        <a href="#enrolment" class="text-sm font-medium text-slate-700 hover:text-emerald-700">Enrolment</a>
+        <a href="#contact" class="inline-flex items-center rounded-full bg-emerald-600 px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700">Schedule a Tour</a>
+      </nav>
+      <a href="tel:0321447001" class="md:hidden rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-white">Call</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============================================================================ -->
+    <!-- HERO SECTION: Main landing area with headline, subtext, and primary CTA     -->
+    <!-- Features: Background gradient, centered content, responsive layout           -->
+    <!-- Mobile Padding: Ensures text never touches viewport edges                   -->
+    <!-- ============================================================================ -->
+    <section data-section="hero" class="hero-bg">
+      <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 md:grid-cols-2 md:px-8 md:py-16 lg:px-12 lg:py-20">
+        <div class="max-w-2xl">
+          <span class="inline-flex rounded-full border border-emerald-200 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">Ages 3–6 Years</span>
+          <h1 class="mt-5 text-4xl font-bold leading-tight text-slate-900 sm:text-5xl lg:text-6xl">Nurturing Curious Minds Through Discovery</h1>
+          <p class="mt-5 text-lg leading-8 text-slate-600">
+            At Children's Discovery House, we guide children through a joyful Montessori journey that builds independence, confidence, and a genuine love of learning.
+          </p>
+          <p class="mt-4 text-base leading-7 text-slate-600">
+            Located at 74A Jalan Damai, Kampung Datuk Keramat, Ampang, KL, our preschool blends academic readiness with warmth, creativity, and purposeful play.
+          </p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="#enrolment" class="inline-flex items-center justify-center rounded-full bg-emerald-600 px-7 py-3.5 text-base font-semibold text-white shadow-sm hover:bg-emerald-700">Schedule a Tour</a>
+            <a href="tel:0321447001" class="inline-flex items-center justify-center rounded-full border border-emerald-200 bg-white px-7 py-3.5 text-base font-semibold text-emerald-700 hover:border-emerald-300 hover:bg-emerald-50">Call 03-2144 7001</a>
+          </div>
+          <div class="mt-8 grid gap-3 sm:grid-cols-3">
+            <div class="rounded-2xl bg-white/90 p-4 shadow-sm ring-1 ring-emerald-100">
+              <p class="text-sm font-semibold text-emerald-700">Montessori Curriculum</p>
+              <p class="mt-1 text-sm text-slate-600">Language, mathematics, and practical life skills</p>
+            </div>
+            <div class="rounded-2xl bg-white/90 p-4 shadow-sm ring-1 ring-emerald-100">
+              <p class="text-sm font-semibold text-emerald-700">Bilingual Learning</p>
+              <p class="mt-1 text-sm text-slate-600">Bahasa Malaysia and Mandarin enrichment</p>
+            </div>
+            <div class="rounded-2xl bg-white/90 p-4 shadow-sm ring-1 ring-emerald-100">
+              <p class="text-sm font-semibold text-emerald-700">Creative Growth</p>
+              <p class="mt-1 text-sm text-slate-600">Music, gymnastics, and arts exploration</p>
+            </div>
+          </div>
+        </div>
+        <div class="relative">
+          <div class="absolute -left-4 top-8 h-24 w-24 rounded-full bg-emerald-200/60 blur-2xl"></div>
+          <div class="absolute -right-2 bottom-10 h-28 w-28 rounded-full bg-amber-200/60 blur-2xl"></div>
+          <div class="relative overflow-hidden rounded-[2rem] border border-emerald-100 bg-white p-5 shadow-xl">
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div class="rounded-2xl bg-emerald-50 p-5">
+                <p class="text-sm font-semibold text-emerald-800">Warm, Prepared, Confident</p>
+                <p class="mt-2 text-sm leading-6 text-slate-600">Children are gently guided toward school readiness through hands-on discovery and consistent routines.</p>
+              </div>
+              <div class="rounded-2xl bg-amber-50 p-5">
+                <p class="text-sm font-semibold text-amber-900">Nature-Inspired Spaces</p>
+                <p class="mt-2 text-sm leading-6 text-slate-600">Soft greens, warm whites, and inviting learning corners create a calm environment.</p>
+              </div>
+              <div class="rounded-2xl bg-slate-50 p-5 sm:col-span-2">
+                <p class="text-sm font-semibold text-slate-800">Visit Our Facilities</p>
+                <ul class="mt-3 grid gap-2 text-sm text-slate-600 sm:grid-cols-3">
+                  <li>Art area</li>
+                  <li>Gym</li>
+                  <li>Playground</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================================ -->
+    <!-- PROGRAMMES SECTION: Curriculum highlights and educational approach           -->
+    <!-- Features: Clear benefit-led cards with Montessori emphasis                   -->
+    <!-- ============================================================================ -->
+    <section id="programmes" data-section="programmes" class="mx-auto max-w-7xl px-4 py-14 md:px-8 lg:px-12">
+      <div class="max-w-2xl">
+        <h2 class="text-3xl font-bold text-slate-900 sm:text-4xl">Programme Highlights</h2>
+        <p class="mt-4 text-lg leading-8 text-slate-600">A balanced preschool experience that encourages independence, curiosity, and joyful mastery across core learning areas.</p>
+      </div>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <article class="lift rounded-3xl border border-emerald-100 bg-white p-6 shadow-sm">
+          <h3 class="text-xl font-semibold text-slate-900">Montessori Method</h3>
+          <p class="mt-3 text-sm leading-7 text-slate-600">Hands-on materials and purposeful activities build concentration, coordination, and confidence.</p>
+        </article>
+        <article class="lift rounded-3xl border border-emerald-100 bg-white p-6 shadow-sm">
+          <h3 class="text-xl font-semibold text-slate-900">Bilingual Learning</h3>
+          <p class="mt-3 text-sm leading-7 text-slate-600">Children are enriched with Bahasa Malaysia and Mandarin through everyday language exposure and guided practice.</p>
+        </article>
+        <article class="lift rounded-3xl border border-emerald-100 bg-white p-6 shadow-sm">
+          <h3 class="text-xl font-semibold text-slate-900">Music &amp; Gymnastics</h3>
+          <p class="mt-3 text-sm leading-7 text-slate-600">Rhythm, movement, and coordination activities support healthy development and expressive confidence.</p>
+        </article>
+        <article class="lift rounded-3xl border border-emerald-100 bg-white p-6 shadow-sm">
+          <h3 class="text-xl font-semibold text-slate-900">Arts &amp; Creative Play</h3>
+          <p class="mt-3 text-sm leading-7 text-slate-600">Art exploration and imaginative play help children communicate ideas and discover their strengths.</p>
+        </article>
+        <article class="lift rounded-3xl border border-emerald-100 bg-white p-6 shadow-sm md:col-span-2 xl:col-span-1">
+          <h3 class="text-xl font-semibold text-slate-900">Primary School Preparation</h3>
+          <p class="mt-3 text-sm leading-7 text-slate-600">We support readiness for primary school through early literacy, numeracy, self-help habits, and classroom confidence.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================================ -->
+    <!-- FACILITIES SECTION: Physical environment and learning spaces                -->
+    <!-- Features: Simple icons, facility benefits, and visual reassurance           -->
+    <!-- ============================================================================ -->
+    <section id="facilities" data-section="facilities" class="bg-white">
+      <div class="mx-auto max-w-7xl px-4 py-14 md:px-8 lg:px-12">
+        <div class="grid gap-8 lg:grid-cols-2 lg:items-center">
+          <div>
+            <h2 class="text-3xl font-bold text-slate-900 sm:text-4xl">Spaces Designed for Discovery</h2>
+            <p class="mt-4 text-lg leading-8 text-slate-600">Our facilities support both focused learning and active exploration, helping children feel comfortable, engaged, and ready to participate.</p>
+            <div class="mt-8 grid gap-4 sm:grid-cols-3">
+              <div class="rounded-2xl bg-emerald-50 p-5">
+                <p class="font-semibold text-emerald-800">Art Area</p>
+                <p class="mt-1 text-sm text-slate-600">Creative expression and fine motor development.</p>
+              </div>
+              <div class="rounded-2xl bg-emerald-50 p-5">
+                <p class="font-semibold text-emerald-800">Gym</p>
+                <p class="mt-1 text-sm text-slate-600">Movement, coordination, and body awareness.</p>
+              </div>
+              <div class="rounded-2xl bg-emerald-50 p-5">
+                <p class="font-semibold text-emerald-800">Playground</p>
+                <p class="mt-1 text-sm text-slate-600">Outdoor play for energy, social skills, and confidence.</p>
+              </div>
+            </div>
+          </div>
+          <div class="rounded-[2rem] border border-emerald-100 bg-gradient-to-br from-emerald-50 to-white p-6 shadow-sm">
+            <div class="rounded-[1.5rem] bg-white p-6 shadow-sm ring-1 ring-emerald-100">
+              <p class="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-700">Learning Environment</p>
+              <div class="mt-5 space-y-4 text-sm leading-7 text-slate-600">
+                <p>• Calm rooms with natural tones that help children settle into the day.</p>
+                <p>• Materials arranged for independence and easy access.</p>
+                <p>• A nurturing rhythm that balances academics, play, and movement.</p>
+                <p>• Comfortable spaces for small-group guidance and social learning.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================================ -->
+    <!-- TESTIMONIALS SECTION: Parent trust signals and outcomes-focused messaging   -->
+    <!-- Features: Warm, credible quotes and family-centered reassurance             -->
+    <!-- ============================================================================ -->
+    <section data-section="testimonials" class="mx-auto max-w-7xl px-4 py-14 md:px-8 lg:px-12">
+      <div class="max-w-2xl">
+        <h2 class="text-3xl font-bold text-slate-900 sm:text-4xl">Why Families Choose Us</h2>
+        <p class="mt-4 text-lg leading-8 text-slate-600">Parents appreciate a preschool that feels both academically strong and genuinely caring.</p>
+      </div>
+      <div class="mt-10 grid gap-5 lg:grid-cols-3">
+        <blockquote class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-emerald-100">
+          <p class="text-sm leading-7 text-slate-600">“We wanted a place where our child could grow with confidence. The Montessori approach and warm teachers made all the difference.”</p>
+          <footer class="mt-4 text-sm font-semibold text-slate-900">Parent of a 5-year-old</footer>
+        </blockquote>
+        <blockquote class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-emerald-100">
+          <p class="text-sm leading-7 text-slate-600">“The bilingual learning and creative activities keep our child excited to go to school every day.”</p>
+          <footer class="mt-4 text-sm font-semibold text-slate-900">Ampang family</footer>
+        </blockquote>
+        <blockquote class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-emerald-100">
+          <p class="text-sm leading-7 text-slate-600">“We love the balance of academics, music, movement, and play. It feels thoughtful and well-rounded.”</p>
+          <footer class="mt-4 text-sm font-semibold text-slate-900">Parent community</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ============================================================================ -->
+    <!-- ENROLMENT SECTION: Lead capture form for tour and admission inquiries       -->
+    <!-- Features: Accessible form, clear labels, mobile-friendly layout            -->
+    <!-- ============================================================================ -->
+    <section id="enrolment" data-section="enrolment" class="bg-emerald-50/70">
+      <div class="mx-auto max-w-7xl px-4 py-14 md:px-8 lg:px-12">
+        <div class="grid gap-10 lg:grid-cols-2 lg:items-start">
+          <div>
+            <h2 class="text-3xl font-bold text-slate-900 sm:text-4xl">Enrolment &amp; Tour Request</h2>
+            <p class="mt-4 text-lg leading-8 text-slate-600">Tell us a little about your child, and our team will get in touch to arrange a friendly visit.</p>
+            <div class="mt-8 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-emerald-100">
+              <p class="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-700">Contact Details</p>
+              <div class="mt-4 space-y-3 text-sm text-slate-700">
+                <p><span class="font-semibold text-slate-900">Address:</span> 74A Jalan Damai, Kampung Datuk Keramat, Ampang, KL</p>
+                <p><span class="font-semibold text-slate-900">Phone:</span> <a href="tel:0321447001" class="text-emerald-700 hover:underline">03-2144 7001</a></p>
+              </div>
+            </div>
+          </div>
+
+          <form id="contact-form" class="contact-form rounded-[2rem] bg-white p-6 shadow-sm ring-1 ring-emerald-100">
+            <div class="grid gap-5">
+              <div>
+                <label for="parent_name" class="text-sm font-semibold text-slate-700">Parent Name</label>
+                <input id="parent_name" name="parent_name" type="text" required class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-slate-900 placeholder:text-slate-400 focus:border-emerald-400 focus:ring-0" placeholder="Your name" />
+              </div>
+              <div>
+                <label for="child_name" class="text-sm font-semibold text-slate-700">Child Name</label>
+                <input id="child_name" name="child_name" type="text" required class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-slate-900 placeholder:text-slate-400 focus:border-emerald-400 focus:ring-0" placeholder="Child's name" />
+              </div>
+              <div class="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label for="age" class="text-sm font-semibold text-slate-700">Age</label>
+                  <input id="age" name="age" type="number" min="3" max="6" required class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-slate-900 placeholder:text-slate-400 focus:border-emerald-400 focus:ring-0" placeholder="3-6" />
+                </div>
+                <div>
+                  <label for="phone" class="text-sm font-semibold text-slate-700">Phone</label>
+                  <input id="phone" name="phone" type="tel" required class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-slate-900 placeholder:text-slate-400 focus:border-emerald-400 focus:ring-0" placeholder="03-xxxx xxxx" />
+                </div>
+              </div>
+              <div>
+                <label for="email" class="text-sm font-semibold text-slate-700">Email</label>
+                <input id="email" name="email" type="email" required class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-slate-900 placeholder:text-slate-400 focus:border-emerald-400 focus:ring-0" placeholder="you@example.com" />
+              </div>
+              <button type="submit" class="cta-primary inline-flex items-center justify-center rounded-full bg-emerald-600 px-6 py-3.5 text-base font-semibold text-white shadow-sm hover:bg-emerald-700">Schedule a Tour</button>
+              <p class="text-sm leading-6 text-slate-500">By submitting, you agree to be contacted by our admissions team about preschool enrolment and tour arrangements.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================================ -->
+    <!-- CALL TO ACTION SECTION: Final reassurance and conversion-focused block      -->
+    <!-- Features: Strong message, contact number, and next step prompts             -->
+    <!-- ============================================================================ -->
+    <section data-section="cta" class="mx-auto max-w-7xl px-4 py-14 md:px-8 lg:px-12">
+      <div class="rounded-[2rem] bg-slate-900 px-6 py-10 text-white md:px-10">
+        <div class="grid gap-6 lg:grid-cols-2 lg:items-center">
+          <div>
+            <h2 class="text-3xl font-bold sm:text-4xl">Ready to Begin Your Child’s Discovery Journey?</h2>
+            <p class="mt-4 text-base leading-7 text-slate-300">Visit us to see how our Montessori environment, bilingual enrichment, and caring educators support every child’s growth.</p>
+          </div>
+          <div class="flex flex-col gap-3 sm:flex-row lg:justify-end">
+            <a href="#enrolment" class="inline-flex items-center justify-center rounded-full bg-white px-6 py-3.5 text-base font-semibold text-slate-900 hover:bg-slate-100">Book a Visit</a>
+            <a href="tel:0321447001" class="inline-flex items-center justify-center rounded-full border border-white/20 px-6 py-3.5 text-base font-semibold text-white hover:bg-white/10">03-2144 7001</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================================ -->
+  <!-- FOOTER SECTION: Address, phone, and closing brand information               -->
+  <!-- Features: Small, clear, trustworthy, and easy to scan                       -->
+  <!-- ============================================================================ -->
+  <footer data-section="footer" class="border-t border-emerald-100 bg-white">
+    <div class="mx-auto max-w-7xl px-4 py-8 md:px-8 lg:px-12">
+      <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div>
+          <p class="font-semibold text-slate-900">Children's Discovery House</p>
+          <p class="mt-1 text-sm text-slate-600">74A Jalan Damai, Kampung Datuk Keramat, Ampang, KL</p>
+        </div>
+        <div class="text-sm text-slate-600">
+          <p>Phone: <a href="tel:0321447001" class="font-semibold text-emerald-700 hover:underline">03-2144 7001</a></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  
+  <script src="script.js"></script>
+</body>
+</html>
